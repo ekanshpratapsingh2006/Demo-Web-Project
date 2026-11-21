@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Admission Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; }
+    .skip-link { position: absolute; left: -999px; }
+    .skip-link:focus { left: 0; background: #000; color: #fff; padding: 8px; }
+    header { background: #1f3a5f; color: #fff; padding: 12px 20px; }
+    nav a { color: #fff; margin-right: 14px; text-decoration: none; }
+    nav a:hover, nav a:focus { text-decoration: underline; }
+    main { max-width: 800px; margin: 20px auto; padding: 0 12px; }
+    section { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 6px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #444; padding: 8px; text-align: left; }
+    thead { background: #1f3a5f; color: #fff; }
+    .scroll { overflow-x: auto; }
+    label { display: block; margin-top: 10px; }
+    input, select, textarea { width: 100%; max-width: 380px; padding: 6px; box-sizing: border-box; }
+    input[type=radio] { width: auto; }
+    footer { text-align: center; padding: 12px; background: #ddd; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>ABC College - Admissions 2026</h1>
+    <nav aria-label="Main navigation">
+      <a href="#courses">Courses</a>
+      <a href="#apply">Apply Now</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="courses" aria-labelledby="courses-h">
+      <h2 id="courses-h">Courses and Fees</h2>
+      <div class="scroll">
+        <table>
+          <caption>Available courses</caption>
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col">Duration</th><th scope="col">Fees (per year)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>B.Sc Computer Science</td><td>3 years</td><td>Rs. 30,000</td></tr>
+            <tr><td>BCA</td><td>3 years</td><td>Rs. 28,000</td></tr>
+            <tr><td>B.Com</td><td>3 years</td><td>Rs. 25,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="apply" aria-labelledby="apply-h">
+      <h2 id="apply-h">Admission Form</h2>
+      <form action="submit.php" method="post">
+        <fieldset>
+          <legend>Personal Details</legend>
+
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="mobile">Mobile (10 digits)</label>
+          <input type="text" id="mobile" name="mobile" pattern="[0-9]{10}" title="Enter exactly 10 digits" required>
+
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+
+          <p>Gender:
+            <input type="radio" id="gm" name="gender" value="male" required><label for="gm" style="display:inline">Male</label>
+            <input type="radio" id="gf" name="gender" value="female"><label for="gf" style="display:inline">Female</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Course Details</legend>
+
+          <label for="course">Course</label>
+          <select id="course" name="course" required>
+            <option value="">-- Select course --</option>
+            <option value="bsc">B.Sc Computer Science</option>
+            <option value="bca">BCA</option>
+            <option value="bcom">B.Com</option>
+          </select>
+
+          <label for="marks">12th Percentage (35 - 100)</label>
+          <input type="number" id="marks" name="marks" min="35" max="100" required>
+
+          <label for="pwd">Password (min 6 characters)</label>
+          <input type="password" id="pwd" name="pwd" minlength="6" required>
+
+          <label for="addr">Address</label>
+          <textarea id="addr" name="addr" rows="3"></textarea>
+
+          <p><input type="checkbox" id="agree" name="agree" required style="width:auto">
+             <label for="agree" style="display:inline">I agree to the terms</label></p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Apply</button>
+          <button type="reset">Reset</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 ABC College</p></footer>
+</body>
+</html>

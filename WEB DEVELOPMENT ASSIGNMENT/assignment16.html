@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 16 - Select, Textarea, Buttons</title>
+</head>
+<body>
+  <h2>Feedback Form</h2>
+  <form action="#" method="post">
+    <label for="course">Course:</label>
+    <select id="course" name="course">
+      <option value="">-- Select --</option>
+      <optgroup label="Computer">
+        <option value="bca">BCA</option>
+        <option value="bsc">B.Sc CS</option>
+      </optgroup>
+      <optgroup label="Commerce">
+        <option value="bcom">B.Com</option>
+      </optgroup>
+    </select>
+    <br><br>
+
+    <label for="skills">Skills (hold Ctrl to select many):</label><br>
+    <select id="skills" name="skills" multiple size="3">
+      <option>HTML</option>
+      <option>CSS</option>
+      <option>JavaScript</option>
+    </select>
+    <br><br>
+
+    <label for="msg">Comments:</label><br>
+    <textarea id="msg" name="msg" rows="5" cols="40" placeholder="Write your feedback here..."></textarea>
+    <br><br>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+    <button type="button" onclick="alert('Button clicked!')">Click Me</button>
+    <input type="submit" value="Input Submit">
+  </form>
+</body>
+</html>

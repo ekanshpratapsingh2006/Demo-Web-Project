@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 4 - Semantic vs Non-Semantic</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    header, nav, main, section, article, aside, footer,
+    div.box { border: 2px solid #444; margin: 6px; padding: 8px; }
+    .row { display: flex; gap: 6px; }
+    main { flex: 3; } aside { flex: 1; }
+  </style>
+</head>
+<body>
+  <h2>1. Semantic Layout</h2>
+  <header><h3>Header - My Website</h3></header>
+  <nav>Nav: Home | About | Contact</nav>
+  <div class="row">
+    <main>
+      <section><h4>Section</h4><p>Main content goes here.</p></section>
+      <article><h4>Article</h4><p>An independent article.</p></article>
+    </main>
+    <aside>Aside: related links</aside>
+  </div>
+  <footer>Footer &copy; 2026</footer>
+
+  <hr>
+  <h2>2. Non-Semantic (div) Layout</h2>
+  <div class="box" id="header">div (header)</div>
+  <div class="box" id="nav">div (nav)</div>
+  <div class="row">
+    <div class="box" style="flex:3">div (main content)</div>
+    <div class="box" style="flex:1">div (sidebar)</div>
+  </div>
+  <div class="box" id="footer">div (footer)</div>
+</body>
+</html>
